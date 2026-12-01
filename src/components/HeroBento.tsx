@@ -1,6 +1,7 @@
 import { ArrowUpRight, Award, Check, Copy, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
 import { profileData, uiLabels, type Language } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 import { BentoCard } from './BentoCard';
 
 interface HeroBentoProps {
@@ -56,6 +57,7 @@ export function HeroBento({ lang, onOpenCvModal }: HeroBentoProps) {
     activeSector === 'all' ? brandStrip : brandStrip.filter((b) => b.sector === activeSector);
 
   const handleCopyEmail = async () => {
+    trackEvent('copy_email', { source: 'hero' });
     try {
       await navigator.clipboard.writeText(profileData.contact.email);
       setCopied(true);
@@ -248,6 +250,7 @@ export function HeroBento({ lang, onOpenCvModal }: HeroBentoProps) {
                   href={brand.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('click_brand', { brand_name: brand.name, sector: brand.sector })}
                   className={itemClasses}
                 >
                   {inner}
