@@ -9,6 +9,7 @@ import { PrintCvSheet } from './components/PrintCvSheet';
 import { StackSection } from './components/StackSection';
 import { WorkSection } from './components/WorkSection';
 import { profileData, type Language } from './data/portfolioData';
+import { trackEvent } from './utils/analytics';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -28,10 +29,21 @@ export function App() {
       <div className="no-print bg-arch-grid min-h-screen">
         <Navbar
           lang={lang}
-          onToggleLang={() => setLang((prev) => (prev === 'en' ? 'es' : 'en'))}
+          onToggleLang={() => {
+            const next = lang === 'en' ? 'es' : 'en';
+            trackEvent('toggle_language', { language: next });
+            setLang(next);
+          }}
           isDark={isDark}
-          onToggleTheme={() => setIsDark((prev) => !prev)}
-          onOpenCvModal={() => setCvModalOpen(true)}
+          onToggleTheme={() => {
+            const next = !isDark;
+            trackEvent('toggle_theme', { theme: next ? 'dark' : 'light' });
+            setIsDark(next);
+          }}
+          onOpenCvModal={() => {
+            trackEvent('open_cv_modal', { source: 'navbar' });
+            setCvModalOpen(true);
+          }}
         />
 
         <main className="mx-auto w-full max-w-6xl px-4 sm:px-6">

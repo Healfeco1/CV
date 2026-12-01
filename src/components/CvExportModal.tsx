@@ -1,5 +1,6 @@
 import { Download, FileCheck2, Printer, X } from 'lucide-react';
 import { profileData, uiLabels, type Language } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 
 interface CvExportModalProps {
   open: boolean;
@@ -11,6 +12,7 @@ export function CvExportModal({ open, onClose, lang }: CvExportModalProps) {
   if (!open) return null;
 
   const handlePrint = () => {
+    trackEvent('print_cv_pdf', { language: lang });
     onClose();
     setTimeout(() => window.print(), 120);
   };
@@ -70,6 +72,7 @@ export function CvExportModal({ open, onClose, lang }: CvExportModalProps) {
           <a
             href={profileData.pdfs.standard}
             download="Hector_Felix_CV.pdf"
+            onClick={() => trackEvent('download_cv_pdf', { format: 'visual_en' })}
             className="flex w-full items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-600"
           >
             <span className="flex items-center gap-2.5">
@@ -82,6 +85,7 @@ export function CvExportModal({ open, onClose, lang }: CvExportModalProps) {
           <a
             href={profileData.pdfs.ats}
             download="Hector_Felix_CV_Executive_ATS.pdf"
+            onClick={() => trackEvent('download_cv_pdf', { format: 'executive_ats_en' })}
             className="flex w-full items-center justify-between rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-600"
           >
             <span className="flex items-center gap-2.5">
