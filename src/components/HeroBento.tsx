@@ -8,20 +8,52 @@ interface HeroBentoProps {
   onOpenCvModal: () => void;
 }
 
-const brandStrip = [
-  'Under Armour',
-  'New Balance',
-  'Montblanc',
-  'Vans',
-  'Sears',
-  'Sanborns',
-  'Rotter & Krauss',
-  'Fantasilandia',
-  'ArticFox',
+type BrandSector = 'all' | 'retail' | 'saas' | 'energy' | 'media';
+
+const brandStrip: {
+  name: string;
+  group: 'retail' | 'tech';
+  sector: Exclude<BrandSector, 'all'>;
+  url?: string;
+}[] = [
+  { name: 'HabitOS', group: 'tech', sector: 'saas', url: 'https://habit-os.com.mx/' },
+  { name: 'Under Armour', group: 'retail', sector: 'retail', url: 'https://www.underarmour.com.ar/' },
+  { name: 'New Balance', group: 'retail', sector: 'retail', url: 'https://www.newbalance.com.ar/' },
+  { name: 'Montblanc', group: 'retail', sector: 'retail', url: 'https://www.montblanc.com/en-ae' },
+  { name: 'MySamsung', group: 'tech', sector: 'saas', url: 'https://www.mysamsung.com.mx/' },
+  { name: 'PAE Agro', group: 'tech', sector: 'energy', url: 'https://www.axionenergy.com/agro-360/#01' },
+  { name: 'PAE Spot', group: 'tech', sector: 'energy', url: 'https://www.spottogo.com.ar/' },
+  { name: 'Flecha Bus', group: 'tech', sector: 'energy', url: 'https://www.flechabus.com.ar/' },
+  { name: 'Vocento · Oferplan', group: 'tech', sector: 'media', url: 'https://www.vocento.com/' },
+  { name: 'Rotter & Krauss', group: 'retail', sector: 'retail', url: 'https://www.ryk.cl/' },
+  { name: 'Landmark', group: 'retail', sector: 'retail', url: 'https://www.landmark.com.ar/' },
+  { name: 'Chic Denim', group: 'retail', sector: 'retail', url: 'https://chicdenim.com.ar/' },
+  { name: 'Indian', group: 'retail', sector: 'retail', url: 'https://www.indian.ar/' },
+  { name: 'DAX', group: 'retail', sector: 'retail', url: 'https://www.dax.com.mx/' },
+  { name: 'Pastelería Lety', group: 'tech', sector: 'retail', url: 'https://www.pastelerialety.com/' },
+  { name: 'Pits2Go', group: 'tech', sector: 'retail', url: 'https://www.pits2go.com/' },
+  { name: 'Fantasilandia', group: 'tech', sector: 'media', url: 'https://www.fantasilandia.cl/' },
+  { name: 'Sears', group: 'retail', sector: 'retail' },
+  { name: 'Sanborns', group: 'retail', sector: 'retail' },
+  { name: 'Vans', group: 'retail', sector: 'retail' },
+];
+
+const sectorButtons: { id: BrandSector; label: { en: string; es: string } }[] = [
+  { id: 'all', label: { en: 'All', es: 'Todas' } },
+  { id: 'retail', label: { en: 'Retail', es: 'Retail' } },
+  { id: 'saas', label: { en: 'SaaS', es: 'SaaS' } },
+  { id: 'energy', label: { en: 'Energy & Travel', es: 'Energía y Viajes' } },
+  { id: 'media', label: { en: 'Media', es: 'Medios' } },
 ];
 
 export function HeroBento({ lang, onOpenCvModal }: HeroBentoProps) {
   const [copied, setCopied] = useState(false);
+  const [activeSector, setActiveSector] = useState<BrandSector>('all');
+
+  const retailBrands = brandStrip.filter((b) => b.group === 'retail');
+  const techBrands = brandStrip.filter((b) => b.group === 'tech');
+  const filteredBrands =
+    activeSector === 'all' ? brandStrip : brandStrip.filter((b) => b.sector === activeSector);
 
   const handleCopyEmail = async () => {
     try {
@@ -159,23 +191,189 @@ export function HeroBento({ lang, onOpenCvModal }: HeroBentoProps) {
         </div>
       </div>
 
-      {/* Subtle Enterprise Brand Strip */}
-      <div className="mt-4 rounded-2xl border border-zinc-200/70 bg-white/60 px-5 py-3.5 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-900/40">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <span className="font-mono-tech text-[11px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
-            {lang === 'en' ? 'Production Storefronts Delivered' : 'Marcas y Tiendas en Producción'}
+      {/* Combined Kinetic Editorial & Focus Index Brand Showcase */}
+      <div className="mt-4 overflow-hidden rounded-2xl border border-zinc-200/70 bg-white/60 backdrop-blur-sm dark:border-zinc-800/70 dark:bg-zinc-900/40">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200/60 px-5 py-3 dark:border-zinc-800/70">
+          <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500">
+            {lang === 'en' ? 'Production Storefronts & Products' : 'Marcas y Productos en Producción'}
           </span>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-            {brandStrip.map((brand) => (
-              <span
-                key={brand}
-                className="text-xs font-semibold tracking-tight text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-              >
-                {brand}
-              </span>
-            ))}
+
+          <div className="flex flex-wrap items-center gap-1">
+            {sectorButtons.map((btn) => {
+              const isActive = activeSector === btn.id;
+              return (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => setActiveSector((prev) => (prev === btn.id && btn.id !== 'all' ? 'all' : btn.id))}
+                  className={`rounded-full px-2.5 py-0.5 font-mono-tech text-[10px] font-medium transition-all ${
+                    isActive
+                      ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+                      : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-white'
+                  }`}
+                >
+                  {btn.label[lang]}
+                </button>
+              );
+            })}
           </div>
         </div>
+
+        {activeSector !== 'all' ? (
+          <div className="dim-focus-group flex flex-wrap items-baseline gap-x-6 gap-y-3 px-5 py-5">
+            {filteredBrands.map((brand, idx) => {
+              const num = String(idx + 1).padStart(2, '0');
+              const itemClasses =
+                'dim-focus-item group inline-flex items-baseline gap-1 text-sm font-bold tracking-tight text-zinc-800 transition-opacity duration-200 hover:text-zinc-950 sm:text-base dark:text-zinc-200 dark:hover:text-white';
+              const inner = (
+                <>
+                  <span
+                    className={
+                      brand.url
+                        ? 'underline decoration-zinc-300/80 underline-offset-4 group-hover:decoration-zinc-900 dark:decoration-zinc-700 dark:group-hover:decoration-white'
+                        : ''
+                    }
+                  >
+                    {brand.name}
+                  </span>
+                  <sup className="font-mono-tech text-[10px] font-medium text-zinc-400 dark:text-zinc-500">
+                    {num}
+                  </sup>
+                </>
+              );
+
+              return brand.url ? (
+                <a
+                  key={brand.name}
+                  href={brand.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={itemClasses}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <span key={brand.name} className={itemClasses}>
+                  {inner}
+                </span>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="marquee-wrapper space-y-4 py-5">
+          {/* Row 1: Retail, Fashion & Luxury */}
+          <div>
+            <p className="mb-2 px-5 font-mono-tech text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+              {lang === 'en' ? '01 / Retail, Fashion & Luxury' : '01 / Retail, Moda y Lujo'}
+            </p>
+            <div className="marquee-mask overflow-hidden">
+              <div className="marquee-track dim-focus-group items-baseline gap-6">
+                {[0, 1].map((dup) => (
+                  <div key={dup} aria-hidden={dup === 1} className="flex items-baseline gap-6 pr-6">
+                    {retailBrands.map((brand, idx) => {
+                      const num = String(idx + 1).padStart(2, '0');
+                      const itemClasses =
+                        'dim-focus-item group inline-flex shrink-0 items-baseline gap-1 text-sm font-bold tracking-tight text-zinc-800 transition-opacity duration-200 hover:text-zinc-950 sm:text-base dark:text-zinc-200 dark:hover:text-white';
+                      const inner = (
+                        <>
+                          <span
+                            className={
+                              brand.url
+                                ? 'underline decoration-zinc-300/80 underline-offset-4 group-hover:decoration-zinc-900 dark:decoration-zinc-700 dark:group-hover:decoration-white'
+                                : ''
+                            }
+                          >
+                            {brand.name}
+                          </span>
+                          <sup className="font-mono-tech text-[10px] font-medium text-zinc-400 dark:text-zinc-500">
+                            {num}
+                          </sup>
+                          <span className="ml-4 font-mono-tech text-xs text-zinc-300 dark:text-zinc-700">
+                            /
+                          </span>
+                        </>
+                      );
+
+                      return brand.url ? (
+                        <a
+                          key={`${dup}-${brand.name}`}
+                          href={brand.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={dup === 1 ? -1 : undefined}
+                          className={itemClasses}
+                        >
+                          {inner}
+                        </a>
+                      ) : (
+                        <span key={`${dup}-${brand.name}`} className={itemClasses}>
+                          {inner}
+                        </span>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Row 2: SaaS, Energy, Travel & Media */}
+          <div>
+            <p className="mb-2 px-5 font-mono-tech text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+              {lang === 'en' ? '02 / SaaS, Energy, Media & Travel' : '02 / SaaS, Energía, Medios y Viajes'}
+            </p>
+            <div className="marquee-mask overflow-hidden">
+              <div className="marquee-track-reverse dim-focus-group items-baseline gap-6">
+                {[0, 1].map((dup) => (
+                  <div key={dup} aria-hidden={dup === 1} className="flex items-baseline gap-6 pr-6">
+                    {techBrands.map((brand, idx) => {
+                      const num = String(retailBrands.length + idx + 1).padStart(2, '0');
+                      const itemClasses =
+                        'dim-focus-item group inline-flex shrink-0 items-baseline gap-1 text-sm font-bold tracking-tight text-zinc-700 transition-opacity duration-200 hover:text-zinc-950 sm:text-base dark:text-zinc-300 dark:hover:text-white';
+                      const inner = (
+                        <>
+                          <span
+                            className={
+                              brand.url
+                                ? 'underline decoration-zinc-300/80 underline-offset-4 group-hover:decoration-zinc-900 dark:decoration-zinc-700 dark:group-hover:decoration-white'
+                                : ''
+                            }
+                          >
+                            {brand.name}
+                          </span>
+                          <sup className="font-mono-tech text-[10px] font-medium text-zinc-400 dark:text-zinc-500">
+                            {num}
+                          </sup>
+                          <span className="ml-4 font-mono-tech text-xs text-zinc-300 dark:text-zinc-700">
+                            ◇
+                          </span>
+                        </>
+                      );
+
+                      return brand.url ? (
+                        <a
+                          key={`${dup}-${brand.name}`}
+                          href={brand.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={dup === 1 ? -1 : undefined}
+                          className={itemClasses}
+                        >
+                          {inner}
+                        </a>
+                      ) : (
+                        <span key={`${dup}-${brand.name}`} className={itemClasses}>
+                          {inner}
+                        </span>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          </div>
+        )}
       </div>
     </section>
   );

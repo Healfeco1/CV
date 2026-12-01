@@ -1,4 +1,4 @@
-import { Layers } from 'lucide-react';
+import { ArrowUpRight, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { showcaseProjects, uiLabels, type Language, type ShowcaseProject } from '../data/portfolioData';
 import { BentoCard } from './BentoCard';
@@ -98,6 +98,23 @@ export function WorkSection({ lang }: WorkSectionProps) {
                   </li>
                 ))}
               </ul>
+
+              {project.links && project.links.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-full border border-zinc-200/90 bg-zinc-50 px-2.5 py-1 font-mono-tech text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-700/80 dark:bg-zinc-950/70 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:text-white"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="h-3 w-3 opacity-70" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="mt-6 flex flex-wrap gap-1.5 border-t border-zinc-200/70 pt-4 dark:border-zinc-800/80">

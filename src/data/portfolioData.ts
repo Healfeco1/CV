@@ -20,6 +20,11 @@ export interface ExperienceItem {
   technologies: string[];
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface ShowcaseProject {
   id: string;
   title: string;
@@ -33,6 +38,7 @@ export interface ShowcaseProject {
     es: string[];
   };
   stack: string[];
+  links?: ProjectLink[];
   featured?: boolean;
 }
 
@@ -82,8 +88,8 @@ export const profileData = {
     es: 'México · Remoto Global',
   },
   summary: {
-    en: 'Certified Salesforce B2C Commerce Technical Lead and Senior Developer with 6+ years of experience architecting and delivering enterprise e-commerce solutions across SFRA, Composable Storefront (Headless & PWA Kit), Managed Runtime (MRT), and SiteGenesis — including 3+ years leading multi-developer engineering teams for global retail brands.',
-    es: 'Technical Lead y Desarrollador Senior certificado en Salesforce B2C Commerce con más de 6 años de experiencia diseñando y entregando soluciones enterprise de e-commerce en SFRA, Composable Storefront (Headless & PWA Kit), Managed Runtime (MRT) y SiteGenesis — incluyendo más de 3 años liderando equipos de ingeniería para marcas globales.',
+    en: 'Certified Salesforce B2C Commerce Technical Lead and Senior Developer with 7+ years of experience architecting and delivering enterprise e-commerce solutions across SFRA, Composable Storefront (Headless & PWA Kit), Managed Runtime (MRT), and SiteGenesis — including 3+ years leading multi-developer engineering teams for global retail brands.',
+    es: 'Technical Lead y Desarrollador Senior certificado en Salesforce B2C Commerce con más de 7 años de experiencia diseñando y entregando soluciones enterprise de e-commerce en SFRA, Composable Storefront (Headless & PWA Kit), Managed Runtime (MRT) y SiteGenesis — incluyendo más de 3 años liderando equipos de ingeniería para marcas globales.',
   },
   contact: {
     email: 'healfeco@gmail.com',
@@ -96,7 +102,7 @@ export const profileData = {
   },
   metrics: [
     {
-      value: '6+',
+      value: '7+',
       label: {
         en: 'Years in Enterprise E-Commerce & Web',
         es: 'Años en E-Commerce Enterprise y Web',
@@ -117,7 +123,7 @@ export const profileData = {
       },
     },
     {
-      value: '10+',
+      value: '40+',
       label: {
         en: 'Global & Enterprise Retail Storefronts',
         es: 'Tiendas Enterprise y Marcas Globales',
@@ -184,11 +190,41 @@ export const uiLabels = {
     sfra: { en: 'SFRA', es: 'SFRA' },
     headless: { en: 'Composable', es: 'Composable' },
     integrations: { en: 'Integrations', es: 'Integraciones' },
-    fullstack: { en: 'Full-Stack', es: 'Full-Stack' },
+    fullstack: { en: 'SaaS & Full-Stack', es: 'SaaS y Full-Stack' },
   },
 };
 
 export const showcaseProjects: ShowcaseProject[] = [
+  {
+    id: 'habitos-saas',
+    title: 'HabitOS — All-in-One Gym & Fitness SaaS',
+    category: 'fullstack',
+    categoryLabel: {
+      en: 'Founder · SaaS Product',
+      es: 'Founder · Producto SaaS',
+    },
+    clientOrContext: 'HabitOS (habit-os.com.mx)',
+    period: { en: '2026 – Present', es: '2026 – Actualidad' },
+    featured: true,
+    summary: {
+      en: 'Founded and engineered an all-in-one SaaS platform for gyms, CrossFit boxes, and fitness centers — unifying automated memberships, recurring billing, POS & inventory, financial analytics, and an athlete mobile web portal.',
+      es: 'Fundador y desarrollador de una plataforma SaaS integral para gimnasios, boxes de CrossFit y centros de fitness — unificando control de membresías, facturación recurrente, punto de venta e inventario, analítica y portal web móvil para atletas.',
+    },
+    highlights: {
+      en: [
+        'Official WhatsApp Business API integration for automated reminders & bulk messaging',
+        'Athlete mobile web portal with QR digital check-in, class booking, WODs & PR tracking',
+        'Admin dashboard with traffic-light expiration alerts, Cmd+K spotlight & multi-branch support',
+      ],
+      es: [
+        'Integración oficial con WhatsApp Business API para recordatorios y mensajería automatizada',
+        'Portal web móvil para atletas con check-in por QR, reservas de clases, WODs y récords personales',
+        'Panel administrativo con semáforo de vencimientos, búsqueda Cmd+K y soporte multi-sucursal',
+      ],
+    },
+    stack: ['React', 'SaaS Architecture', 'WhatsApp Business API', 'POS & Billing', 'QR Check-in'],
+    links: [{ label: 'habit-os.com.mx', url: 'https://habit-os.com.mx/' }],
+  },
   {
     id: 'enterprise-sfcc-architecture',
     title: 'Enterprise Multi-Site SFRA & Composable Architecture',
@@ -226,12 +262,13 @@ export const showcaseProjects: ShowcaseProject[] = [
       en: 'Enterprise SFRA',
       es: 'SFRA Enterprise',
     },
-    clientOrContext: 'Under Armour · New Balance · Sears · Sanborns · Rotter & Krauss',
+    clientOrContext:
+      'Under Armour · New Balance · Rotter & Krauss · DAX · Landmark · Chic Denim · Indian · Pastelería Lety · Pits2Go · Sears · Sanborns',
     period: { en: '2022 – 2026', es: '2022 – 2026' },
     featured: true,
     summary: {
-      en: 'Led multi-developer Salesforce B2C Commerce delivery teams across flagship retail brands — scaling checkout reliability, automated catalog/inventory jobs, and reusable Page Designer ecosystems.',
-      es: 'Liderazgo de equipos multidisciplinarios SFCC para marcas líderes de retail — optimizando la estabilidad de checkout, jobs automatizados de catálogo/inventario y componentes reutilizables en Page Designer.',
+      en: 'Led multi-developer Salesforce B2C Commerce delivery teams across flagship retail, fashion, home, automotive, and food-tech storefronts — scaling checkout reliability, automated catalog/inventory jobs, and reusable Page Designer ecosystems.',
+      es: 'Liderazgo de equipos multidisciplinarios SFCC para marcas líderes de retail, moda, hogar, automotriz y food-tech — optimizando la estabilidad de checkout, jobs automatizados de catálogo/inventario y componentes reutilizables en Page Designer.',
     },
     highlights: {
       en: [
@@ -246,20 +283,32 @@ export const showcaseProjects: ShowcaseProject[] = [
       ],
     },
     stack: ['Salesforce B2C', 'SFRA', 'OCAPI', 'SCAPI', 'Page Designer', 'Payment Gateways', 'ISML'],
+    links: [
+      { label: 'underarmour.com.ar', url: 'https://www.underarmour.com.ar/' },
+      { label: 'newbalance.com.ar', url: 'https://www.newbalance.com.ar/' },
+      { label: 'ryk.cl', url: 'https://www.ryk.cl/' },
+      { label: 'dax.com.mx', url: 'https://www.dax.com.mx/' },
+      { label: 'landmark.com.ar', url: 'https://www.landmark.com.ar/' },
+      { label: 'chicdenim.com.ar', url: 'https://chicdenim.com.ar/' },
+      { label: 'indian.ar', url: 'https://www.indian.ar/' },
+      { label: 'pastelerialety.com', url: 'https://www.pastelerialety.com/' },
+      { label: 'pits2go.com', url: 'https://www.pits2go.com/' },
+    ],
   },
   {
     id: 'global-luxury-lifestyle',
-    title: 'Global Luxury & Lifestyle Cartridges',
+    title: 'Global Luxury, Energy, Travel & Media',
     category: 'integrations',
     categoryLabel: {
       en: 'Custom Cartridges',
       es: 'Cartridges y APIs',
     },
-    clientOrContext: 'Montblanc · Vans · ArticFox · Fantasilandia',
+    clientOrContext:
+      'Montblanc · MySamsung · PAE Agro · PAE Spot · Flecha Bus · Vocento (Oferplan) · Fantasilandia · Vans · ArticFox',
     period: { en: '2019 – 2024', es: '2019 – 2024' },
     summary: {
-      en: 'Engineered custom cartridges, localization resource bundles (.properties), ISML templates, and third-party service integrations for international luxury, apparel, and entertainment brands.',
-      es: 'Desarrollo de cartridges a medida, resource bundles (.properties), plantillas ISML e integraciones de servicios externos para marcas internacionales de lujo, moda y entretenimiento.',
+      en: 'Engineered custom cartridges, localization resource bundles (.properties), ISML templates, and third-party service integrations for global luxury, consumer electronics, energy, travel, and digital media brands.',
+      es: 'Desarrollo de cartridges a medida, resource bundles (.properties), plantillas ISML e integraciones de servicios externos para marcas internacionales de lujo, tecnología, energía, transporte y medios digitales.',
     },
     highlights: {
       en: [
@@ -272,6 +321,15 @@ export const showcaseProjects: ShowcaseProject[] = [
       ],
     },
     stack: ['Custom Cartridges', 'ISML', 'SFCC Script API', 'REST/SOAP', 'SCSS', 'JavaScript'],
+    links: [
+      { label: 'montblanc.com', url: 'https://www.montblanc.com/en-ae' },
+      { label: 'mysamsung.com.mx', url: 'https://www.mysamsung.com.mx/' },
+      { label: 'PAE Agro', url: 'https://www.axionenergy.com/agro-360/#01' },
+      { label: 'PAE Spot', url: 'https://www.spottogo.com.ar/' },
+      { label: 'flechabus.com.ar', url: 'https://www.flechabus.com.ar/' },
+      { label: 'Vocento · Oferplan', url: 'https://www.vocento.com/' },
+      { label: 'fantasilandia.cl', url: 'https://www.fantasilandia.cl/' },
+    ],
   },
   {
     id: 'healthcare-and-virtual-agent',
